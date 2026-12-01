@@ -1,5 +1,6 @@
 
 import tkinter as tk
+from tkinter import messagebox
 
 from gui.home_page import HomePage
 from gui.algorithm_page import AlgorithmPage
@@ -35,12 +36,23 @@ class CryptoLabApp(tk.Tk):
     def show_algorithm(self, algorithm_name):
         print("Clicked:", algorithm_name)
 
-        self.clear_page()
+        try:
+            next_page = AlgorithmPage(
+                self,
+                algorithm_name=algorithm_name,
+                go_home=self.show_home
+            )
+        except Exception as error:
+            messagebox.showerror(
+                "Unable to open algorithm",
+                f"Could not open {algorithm_name}.\n\n{error}",
+                parent=self
+            )
+            return
 
-        self.current_page = AlgorithmPage(
-            self,
-            algorithm_name=algorithm_name,
-            go_home=self.show_home
-        )
+        previous_page = self.current_page
+        if previous_page is not None:
+            previous_page.destroy()
 
+        self.current_page = next_page
         self.current_page.pack(fill="both", expand=True)

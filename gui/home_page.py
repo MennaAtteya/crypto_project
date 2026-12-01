@@ -73,14 +73,21 @@ class HomePage(tk.Frame):
                 sticky="nsew"
             )
 
-            tk.Label(
+            tk.Button(
                 card,
                 text=name,
                 font=("Arial", 12, "bold"),
                 fg="white",
                 bg="#161B22",
-                wraplength=200
-            ).pack(anchor="w", padx=15, pady=(18, 5))
+                activebackground="#161B22",
+                activeforeground="#00C8FB",
+                relief="flat",
+                bd=0,
+                anchor="w",
+                wraplength=200,
+                cursor="hand2",
+                command=lambda algorithm=name: self.open_algorithm(algorithm)
+            ).pack(anchor="w", fill="x", padx=15, pady=(18, 5))
 
             tk.Label(
                 card,
